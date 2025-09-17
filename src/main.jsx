@@ -5,9 +5,11 @@ import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 import Context from "./Utils/Context.jsx";
 import UserLoginContext from "./Utils/UserLoginContext.jsx";
+import AddBillsContext from "./Utils/AddBillsContext.jsx";
 
 
 createRoot(document.getElementById("root")).render(
+  <AddBillsContext>
     <UserLoginContext> 
   <Context>
     <BrowserRouter>
@@ -15,4 +17,5 @@ createRoot(document.getElementById("root")).render(
     </BrowserRouter>
   </Context>
    </UserLoginContext>
+   </AddBillsContext>
 );

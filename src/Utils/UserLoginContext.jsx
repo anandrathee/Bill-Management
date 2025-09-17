@@ -10,11 +10,7 @@ const UserLoginContext = ({ children }) => {
     return loginStore ? JSON.parse(loginStore) : null;
   });
 
-
-
-  console.log(`Logined User`, userLoginData);
-  
-
+  // console.log(`Logined User`, userLoginData);
  
   useEffect(() => {
     localStorage.setItem("loginedData", JSON.stringify(userLoginData));
