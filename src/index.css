@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+.homePage {
+    height: calc(100vh - 74px);
+}
+
+.loginPage{
+     height: calc(100vh - 74px);
+}
+
+.dashboardPage{
+     height: calc(100vh - 74px);
+}
