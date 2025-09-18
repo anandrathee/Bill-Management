@@ -4,14 +4,17 @@ export const AddBillContext = createContext();
 
 const AddBillsContext = ({ children }) => {
   const [AddBillStore, setAddBillStore] = useState(() => {
-    const savedBill = localStorage.getItem("bills");
-    return savedBill ? JSON.parse(savedBill) : [];
+    try {
+      const savedBill = localStorage.getItem("bills");
+      return savedBill ? JSON.parse(savedBill) : [];
+    } catch {
+      return [];
+    }
   });
 
-  console.log(`Add Bill Store`, AddBillStore);
-
+console.log(AddBillStore)
   useEffect(() => {
-    localStorage.setItem('bills', JSON.stringify(AddBillStore));
+    localStorage.setItem("bills", JSON.stringify(AddBillStore));
   }, [AddBillStore]);
 
   return (
