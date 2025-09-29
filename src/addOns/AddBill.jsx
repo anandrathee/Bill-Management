@@ -39,8 +39,17 @@ const AddBill = () => {
 
 
   const onsubmitHandler = (e) => {
-    e.preventDefault();
-    setAddBillStore([...AddBillStore, addBillData]);
+
+        e.preventDefault();
+      // Simple validation example: Ensure productName and purchase date present
+  if (!addBillData.productName || !addBillData.dateOfPurchase) {
+    alert("Please fill product name and purchase date before submitting");
+    return;
+  }
+
+  setAddBillStore([...AddBillStore, addBillData]);
+
+   
     setAddBillData({
       productName: "",
       dateOfPurchase: "",
@@ -171,13 +180,28 @@ const AddBill = () => {
           className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
-
+      <div className="buttons flex gap-4">
       <button
         type="submit"
-        className="w-full bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 text-white font-semibold py-2 rounded-md transition-transform active:scale-95"
+        className="w-full bg-green-500 hover:bg-green-700  text-white font-semibold py-2 rounded-md transition-transform active:scale-95"
       >
         Submit
       </button>
+      <button
+        onClick={()=> setAddBillData({
+          productName: "",
+          dateOfPurchase: "",
+          productQuantity: "",
+          productPrice: "",
+          warrantyStart: "",
+          warrantyEnd: "",
+          billUpload: null,
+        }) }
+        className="w-full bg-red-500 hover:bg-red-700  text-white font-semibold py-2 rounded-md transition-transform active:scale-95"
+      >
+        Reset
+      </button>
+      </div>
     </form>
   );
 };
